@@ -8,21 +8,34 @@
   <meta name="keywords" content="Mortgage Calculator, Extra Payment Mortgage Calculator, Home Loan Payoff Calculator, 住宅ローン シミュレーション, 住宅ローン 繰り上げ返済 計算, 元利均等 元金均等 違い" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0f2a4a" />
-  <link rel="alternate" hreflang="en" href="?lang=en" />
-  <link rel="alternate" hreflang="ja" href="?lang=ja" />
-  <link rel="alternate" hreflang="x-default" href="./" />
+  <!-- Canonical & language alternates (absolute URLs). The canonical is made self-referencing for ?lang=ja / ?lang=en below. -->
+  <link rel="canonical" id="canonical" href="https://mortgage-calc.mina-030701-37.workers.dev/" />
+  <link rel="alternate" hreflang="en" href="https://mortgage-calc.mina-030701-37.workers.dev/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://mortgage-calc.mina-030701-37.workers.dev/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://mortgage-calc.mina-030701-37.workers.dev/" />
+  <link rel="sitemap" type="application/xml" href="https://mortgage-calc.mina-030701-37.workers.dev/sitemap.xml" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" id="ogUrl" content="https://mortgage-calc.mina-030701-37.workers.dev/" />
+  <meta property="og:site_name" content="Mortgage &amp; Extra Payment Calculator" />
   <meta property="og:title" content="Mortgage &amp; Extra Payment Calculator" />
   <meta property="og:description" content="See how extra payments cut your total interest and shorten your mortgage. Free, private, browser-only." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a4a'/%3E%3Cpath d='M14 32 32 16l18 16v16a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z' fill='%2310b981'/%3E%3Crect x='27' y='36' width='10' height='14' fill='%230f2a4a'/%3E%3C/svg%3E" />
 
-  <!-- Language detection before paint (avoids flashing the wrong language) -->
+  <!-- Language detection before paint (avoids flashing the wrong language) + canonical for language URLs -->
   <script>
     (function () {
+      var SITE = 'https://mortgage-calc.mina-030701-37.workers.dev/';
       var q = new URLSearchParams(location.search).get('lang');
       var lang = (q === 'ja' || q === 'en') ? q : ((navigator.language || 'en').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
       document.documentElement.lang = lang;
+      // ?lang=ja / ?lang=en are the language versions: point canonical at themselves.
+      // Calculator inputs (?p=&d=...) never become separate canonical URLs.
+      if (q === 'ja' || q === 'en') {
+        var url = SITE + '?lang=' + q;
+        document.getElementById('canonical').href = url;
+        document.getElementById('ogUrl').setAttribute('content', url);
+      }
     })();
   </script>
 
@@ -73,6 +86,7 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any (web browser)",
     "browserRequirements": "Requires JavaScript",
+    "url": "https://mortgage-calc.mina-030701-37.workers.dev/",
     "inLanguage": ["en", "ja"],
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
